@@ -1,0 +1,1821 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia Prático de Redes Sociais para Cooperativas de Reciclagem</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Space+Grotesk:wght@400;600;700&display=swap');
+
+  :root {
+    --verde:    #1E7A4A;
+    --verde-claro: #D4EFE0;
+    --verde-medio: #4CAF7D;
+    --amarelo:  #F5C518;
+    --amarelo-claro: #FFF8DC;
+    --laranja:  #E67E22;
+    --laranja-claro: #FDEBD0;
+    --roxo:     #7B3FA0;
+    --roxo-claro: #F0E6FA;
+    --azul:     #1A6FA8;
+    --azul-claro: #E3F2FD;
+    --cinza-escuro: #1C1C1E;
+    --cinza-medio: #5A5A5A;
+    --cinza-claro: #F4F4F4;
+    --branco: #FFFFFF;
+    --borda: #E0E0E0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #F7F7F5;
+    color: var(--cinza-escuro);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* CAPA */
+  .capa {
+    background: var(--verde);
+    color: white;
+    padding: 60px 40px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+  .capa::before {
+    content: "♻";
+    position: absolute;
+    right: -20px;
+    top: -20px;
+    font-size: 220px;
+    opacity: 0.08;
+    line-height: 1;
+  }
+  .capa-badge {
+    display: inline-block;
+    background: var(--amarelo);
+    color: var(--cinza-escuro);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .capa h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    max-width: 680px;
+  }
+  .capa h1 span {
+    color: var(--amarelo);
+  }
+  .capa-subtitulo {
+    font-size: 17px;
+    opacity: 0.88;
+    max-width: 560px;
+    margin-bottom: 36px;
+    line-height: 1.6;
+  }
+  .capa-promessa {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .capa-promessa span {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  /* ÍNDICE */
+  .indice {
+    background: var(--cinza-escuro);
+    color: white;
+    padding: 40px;
+  }
+  .indice h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--amarelo);
+    margin-bottom: 20px;
+  }
+  .indice-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+  }
+  .indice-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    cursor: default;
+    text-decoration: none;
+    color: white;
+  }
+  .indice-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 900;
+    opacity: 0.35;
+    min-width: 32px;
+  }
+  .indice-texto strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .indice-texto span {
+    font-size: 12px;
+    opacity: 0.6;
+  }
+
+  /* SEÇÕES */
+  .secao {
+    padding: 52px 40px;
+    border-bottom: 1px solid var(--borda);
+    background: var(--branco);
+  }
+  .secao:nth-child(odd) { background: var(--branco); }
+  .secao:nth-child(even) { background: var(--cinza-claro); }
+
+  .secao-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+  .secao-icone {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+  }
+  .secao-titulo-bloco h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+  .secao-titulo-bloco p {
+    font-size: 15px;
+    color: var(--cinza-medio);
+  }
+
+  /* CORES POR SEÇÃO */
+  .s1 .secao-icone { background: var(--azul-claro); }
+  .s2 .secao-icone { background: var(--roxo-claro); }
+  .s3 .secao-icone { background: var(--laranja-claro); }
+  .s4 .secao-icone { background: #FFE0E0; }
+  .s5 .secao-icone { background: var(--verde-claro); }
+  .s6 .secao-icone { background: var(--amarelo-claro); }
+
+  .s1 h2 { color: var(--azul); }
+  .s2 h2 { color: var(--roxo); }
+  .s3 h2 { color: var(--laranja); }
+  .s4 h2 { color: #C0392B; }
+  .s5 h2 { color: var(--verde); }
+  .s6 h2 { color: #B7770D; }
+
+  /* COMPONENTES */
+  .card {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+  }
+  .card-titulo {
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card p, .card li {
+    font-size: 14.5px;
+    color: var(--cinza-medio);
+    line-height: 1.7;
+  }
+  .card ul, .card ol {
+    padding-left: 20px;
+    margin-top: 6px;
+  }
+  .card li { margin-bottom: 4px; }
+
+  .destaque {
+    border-left: 4px solid;
+    border-radius: 0 10px 10px 0;
+    padding: 16px 20px;
+    margin: 20px 0;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  .destaque strong { display: block; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; opacity: 0.7; }
+  .destaque-verde { background: var(--verde-claro); border-color: var(--verde); }
+  .destaque-amarelo { background: var(--amarelo-claro); border-color: var(--amarelo); }
+  .destaque-azul { background: var(--azul-claro); border-color: var(--azul); }
+  .destaque-roxo { background: var(--roxo-claro); border-color: var(--roxo); }
+
+  .passo {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    margin-bottom: 20px;
+  }
+  .passo-num {
+    min-width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 15px;
+    font-family: 'Space Grotesk', sans-serif;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .passo-conteudo strong {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+  .passo-conteudo p, .passo-conteudo ul {
+    font-size: 14px;
+    color: var(--cinza-medio);
+    line-height: 1.65;
+  }
+  .passo-conteudo ul { padding-left: 18px; margin-top: 4px; }
+
+  .p-azul .passo-num { background: var(--azul-claro); color: var(--azul); }
+  .p-roxo .passo-num { background: var(--roxo-claro); color: var(--roxo); }
+  .p-laranja .passo-num { background: var(--laranja-claro); color: var(--laranja); }
+  .p-verde .passo-num { background: var(--verde-claro); color: var(--verde); }
+  .p-vermelho .passo-num { background: #FFE0E0; color: #C0392B; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+  @media (max-width: 680px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .secao { padding: 36px 20px; }
+    .capa { padding: 40px 20px; }
+    .indice { padding: 32px 20px; }
+    .secao-header { flex-direction: column; gap: 12px; }
+  }
+
+  .tabela-cronograma {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+    font-size: 14px;
+  }
+  .tabela-cronograma th {
+    background: var(--cinza-escuro);
+    color: white;
+    padding: 10px 14px;
+    text-align: left;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+  }
+  .tabela-cronograma td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--borda);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  .tabela-cronograma tr:nth-child(even) td { background: var(--cinza-claro); }
+
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    margin: 2px 2px 2px 0;
+  }
+  .tag-verde { background: var(--verde-claro); color: var(--verde); }
+  .tag-amarelo { background: var(--amarelo-claro); color: #7D5A00; }
+  .tag-azul { background: var(--azul-claro); color: var(--azul); }
+  .tag-laranja { background: var(--laranja-claro); color: var(--laranja); }
+
+  .checklist {
+    list-style: none;
+    padding: 0;
+    margin-top: 12px;
+  }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px dashed var(--borda);
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li::before {
+    content: "☐";
+    font-size: 18px;
+    line-height: 1.2;
+    color: var(--cinza-medio);
+    flex-shrink: 0;
+  }
+
+  .frase-destaque {
+    text-align: center;
+    background: var(--verde);
+    color: white;
+    padding: 36px 40px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(20px, 3vw, 30px);
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .frase-destaque span { color: var(--amarelo); }
+
+  .nivel-bloco {
+    border: 2px solid;
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 16px;
+  }
+  .nivel-titulo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .n-minimo { border-color: var(--azul); }
+  .n-minimo .nivel-titulo { color: var(--azul); }
+  .n-ideal { border-color: var(--verde); }
+  .n-ideal .nivel-titulo { color: var(--verde); }
+  .n-avancado { border-color: var(--laranja); }
+  .n-avancado .nivel-titulo { color: var(--laranja); }
+
+  .dia-semana {
+    background: var(--cinza-escuro);
+    color: var(--amarelo);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 6px;
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+
+  .rodape {
+    background: var(--cinza-escuro);
+    color: rgba(255,255,255,0.6);
+    padding: 32px 40px;
+    font-size: 13px;
+    text-align: center;
+    line-height: 1.8;
+  }
+  .rodape strong { color: white; }
+
+  hr.divisor {
+    border: none;
+    border-top: 2px dashed var(--borda);
+    margin: 28px 0;
+  }
+
+  .exemplo-box {
+    background: var(--cinza-claro);
+    border: 1px dashed var(--cinza-medio);
+    border-radius: 10px;
+    padding: 16px 20px;
+    font-size: 14px;
+    color: var(--cinza-medio);
+    margin: 12px 0;
+  }
+  .exemplo-box strong { color: var(--cinza-escuro); }
+
+  @media print {
+    .secao { page-break-inside: avoid; }
+    body { background: white; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CAPA -->
+<div class="capa">
+  <div class="capa-badge">📱 Guia Prático · Versão 2.1 — Revisado</div>
+  <h1>Redes Sociais para<br><span>Cooperativas de Reciclagem</span></h1>
+  <p class="capa-subtitulo">
+    Manual simples e prático para catadores e cooperativas postarem no Instagram, TikTok e Facebook — usando apenas o celular, sem precisar de agência.
+  </p>
+  <div class="capa-promessa">
+    <span>📵 Sem agência</span>
+    <span>📱 Só com celular</span>
+    <span>💰 Custo zero</span>
+    <span>⏱️ 3 posts por semana</span>
+    <span>🌱 Do jeito que você consegue</span>
+  </div>
+</div>
+
+<!-- ÍNDICE -->
+<div class="indice">
+  <h2>O que tem neste guia</h2>
+  <div class="indice-grid">
+    <a class="indice-item" href="#s1">
+      <span class="indice-num">01</span>
+      <div class="indice-texto"><strong>Como encontrar ideias</strong><span>Onde buscar inspiração</span></div>
+    </a>
+    <a class="indice-item" href="#s2">
+      <span class="indice-num">02</span>
+      <div class="indice-texto"><strong>Como adaptar ideias</strong><span>Transformar em conteúdo próprio</span></div>
+    </a>
+    <a class="indice-item" href="#s3">
+      <span class="indice-num">03</span>
+      <div class="indice-texto"><strong>Como gravar vídeos</strong><span>Com celular simples</span></div>
+    </a>
+    <a class="indice-item" href="#s4">
+      <span class="indice-num">04</span>
+      <div class="indice-texto"><strong>Como editar vídeos</strong><span>Sem complicação</span></div>
+    </a>
+    <a class="indice-item" href="#s5">
+      <span class="indice-num">05</span>
+      <div class="indice-texto"><strong>Cronograma de postagens</strong><span>Rotina realista</span></div>
+    </a>
+    <a class="indice-item" href="#s6">
+      <span class="indice-num">06</span>
+      <div class="indice-texto"><strong>Rotina semanal completa</strong><span>Passo a passo do dia a dia</span></div>
+    </a>
+    <a class="indice-item" href="#s7">
+      <span class="indice-num">07</span>
+      <div class="indice-texto"><strong>Biblioteca de 80 ideias</strong><span>Nunca mais ficar sem o que postar</span></div>
+    </a>
+    <a class="indice-item" href="#s8">
+      <span class="indice-num">08</span>
+      <div class="indice-texto"><strong>20 roteiros prontos</strong><span>O que falar em cada vídeo</span></div>
+    </a>
+    <a class="indice-item" href="#s9">
+      <span class="indice-num">09</span>
+      <div class="indice-texto"><strong>Manual de fotos</strong><span>Tirar fotos melhores com celular</span></div>
+    </a>
+    <a class="indice-item" href="#s10">
+      <span class="indice-num">10</span>
+      <div class="indice-texto"><strong>Respostas prontas</strong><span>Como responder comentários e DMs</span></div>
+    </a>
+    <a class="indice-item" href="#s11">
+      <span class="indice-num">11</span>
+      <div class="indice-texto"><strong>Painel de resultados</strong><span>Acompanhar o crescimento todo mês</span></div>
+    </a>
+  </div>
+</div>
+
+<!-- FRASE DESTAQUE -->
+<div class="frase-destaque">
+  <span>Postagem feita</span> é melhor do que<br>postagem perfeita que nunca sai.
+</div>
+
+<!-- ============================== -->
+<!-- SEÇÃO 1 — IDEIAS -->
+<!-- ============================== -->
+<div class="secao s1" id="s1">
+  <div class="secao-header">
+    <div class="secao-icone">💡</div>
+    <div class="secao-titulo-bloco">
+      <h2>Como encontrar ideias de conteúdo</h2>
+      <p>Você não precisa inventar nada do zero — só precisa saber olhar para o que já existe.</p>
+    </div>
+  </div>
+
+  <div class="destaque destaque-azul">
+    <strong>👀 O jeito mais fácil</strong>
+    O Instagram e o TikTok estão cheios de ideias. Seu trabalho é só encontrar as boas e adaptar para a realidade da sua cooperativa.
+  </div>
+
+  <h3 style="font-size:17px; margin-bottom:16px; color:var(--azul);">Onde procurar ideias</h3>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-titulo">📸 No Instagram</div>
+      <ul>
+        <li>Pesquise: <strong>#reciclagem</strong>, <strong>#cooperativadereciclagem</strong>, <strong>#catadores</strong></li>
+        <li>Veja os posts com mais comentários e salvamentos</li>
+        <li>Observe o que aparece no Explorar (lupa)</li>
+        <li>Salve os que te agradarem (botãozinho de bandeira)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-titulo">🎵 No TikTok</div>
+      <ul>
+        <li>Pesquise: <strong>reciclagem</strong>, <strong>separação de lixo</strong>, <strong>catadores</strong></li>
+        <li>Favoritos com o coração para guardar</li>
+        <li>Observe vídeos com muito "compartilhar"</li>
+        <li>Preste atenção nos vídeos curtos (menos de 30s)</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="font-size:17px; margin:24px 0 16px; color:var(--azul);">O que observar em cada vídeo bom</h3>
+
+  <div class="card">
+    <div class="card-titulo">🔍 4 perguntas para fazer sobre qualquer vídeo que você ver</div>
+    <div class="grid-2" style="margin-top:12px;">
+      <div>
+        <p><strong>1. Qual é a ideia central?</strong><br>
+        <span style="font-size:13px;color:var(--cinza-medio);">Ex: "mostrar o antes e depois do material" — não é sobre o vídeo, é sobre essa ideia.</span></p>
+      </div>
+      <div>
+        <p><strong>2. Por que as pessoas gostaram?</strong><br>
+        <span style="font-size:13px;color:var(--cinza-medio);">Porque é curioso? Bonito? Útil? Emocionante? Engraçado?</span></p>
+      </div>
+      <div style="margin-top:12px;">
+        <p><strong>3. Consigo fazer algo parecido?</strong><br>
+        <span style="font-size:13px;color:var(--cinza-medio);">Não identicamente — mas a mesma ideia com o que você tem.</span></p>
+      </div>
+      <div style="margin-top:12px;">
+        <p><strong>4. Como seria na minha cooperativa?</strong><br>
+        <span style="font-size:13px;color:var(--cinza-medio);">Qual material, qual catador, qual situação do dia a dia seria igual?</span></p>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="font-size:17px; margin:24px 0 16px; color:var(--azul);">Tipos de vídeo que funcionam bem no seu nicho</h3>
+
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-titulo">🔄 Antes e depois</div>
+      <p>Mostrar o material chegando e saindo organizado. Funciona bem porque é visual e fácil de entender.</p>
+    </div>
+    <div class="card">
+      <div class="card-titulo">🎬 Bastidor</div>
+      <p>Como é um dia de trabalho? O galpão, as pessoas, a rotina — este tipo de conteúdo tende a engajar porque é real e pouco visto.</p>
+    </div>
+    <div class="card">
+      <div class="card-titulo">❓ Curiosidade</div>
+      <p>"O alumínio costuma valer mais por kg do que a maioria dos plásticos — verifique o preço atual com seu comprador." — contextualiza e incentiva a curiosidade.</p>
+    </div>
+    <div class="card">
+      <div class="card-titulo">📚 Como fazer</div>
+      <p>"Como separar corretamente em casa" — útil para quem quer ajudar mas não sabe.</p>
+    </div>
+    <div class="card">
+      <div class="card-titulo">👤 História real</div>
+      <p>Contar a história de um catador da cooperativa. Tende a gerar mais engajamento do que conteúdo técnico ou informativo.</p>
+    </div>
+    <div class="card">
+      <div class="card-titulo">📊 Resultado</div>
+      <p>"Esse mês coletamos X toneladas" — números simples viram orgulho e engajamento.</p>
+    </div>
+  </div>
+
+  <div class="destaque destaque-verde" style="margin-top:24px;">
+    <strong>💾 Como salvar ideias</strong>
+    No Instagram: toque no ícone de bandeira embaixo do post para salvar. No TikTok: toque em "Favoritos" (coração). Crie uma pasta só para "ideias de posts" no celular para não perder.
+  </div>
+</div>
+
+<!-- ============================== -->
+<!-- SEÇÃO 2 — ADAPTAÇÃO -->
+<!-- ============================== -->
+<div class="secao s2" id="s2">
+  <div class="secao-header">
+    <div class="secao-icone">✏️</div>
+    <div class="secao-titulo-bloco">
+      <h2>Como transformar inspiração em conteúdo próprio</h2>
+      <p>Nunca copie — adapte. O método abaixo garante que você cria algo original, mesmo começando de uma referência.</p>
+    </div>
+  </div>
+
+  <div class="destaque destaque-roxo">
+    <strong>🔑 O método VER → ENTENDER → ADAPTAR → CRIAR</strong>
+    Esse é o ciclo que toda cooperativa deve usar. Nunca pule etapas.
+  </div>
+
+  <div class="passo p-roxo">
+    <div class="passo-num">1</div>
+    <div class="passo-conteudo">
+      <strong>VER — Encontre um vídeo ou post que te agradou</strong>
+      <p>Pode ser de outra cooperativa, de um influenciador de reciclagem, de qualquer conta de sustentabilidade. Salve esse conteúdo.</p>
+    </div>
+  </div>
+
+  <div class="passo p-roxo">
+    <div class="passo-num">2</div>
+    <div class="passo-conteudo">
+      <strong>ENTENDER — Identifique a ideia central, não o vídeo</strong>
+      <p>Pergunte: "Qual é a mensagem principal aqui?" Ignore a edição, a música, o jeito de falar. Foque na ideia.</p>
+      <div class="exemplo-box" style="margin-top:8px;">
+        <strong>Exemplo:</strong> Você viu um vídeo de alguém transformando garrafa PET em vaso de planta. A ideia central não é "garrafa PET vira vaso" — é "resíduo que vai pro lixo pode ter outro uso". Essa ideia você pode usar de mil formas.
+      </div>
+    </div>
+  </div>
+
+  <div class="passo p-roxo">
+    <div class="passo-num">3</div>
+    <div class="passo-conteudo">
+      <strong>ADAPTAR — Traga a ideia para a realidade da sua cooperativa</strong>
+      <p>Responda essas 3 perguntas:</p>
+      <ul>
+        <li>Qual material, situação ou pessoa da nossa cooperativa combina com essa ideia?</li>
+        <li>O que de diferente nós temos que outros não têm?</li>
+        <li>Como simplificar para gravar com o nosso celular?</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="passo p-roxo">
+    <div class="passo-num">4</div>
+    <div class="passo-conteudo">
+      <strong>CRIAR — Defina o que você vai filmar antes de começar</strong>
+      <p>Antes de pegar o celular, responda no papel ou na sua cabeça:</p>
+      <ul>
+        <li><strong>O que vou filmar?</strong> (ex: a balança com o peso do mês)</li>
+        <li><strong>Quem aparece?</strong> (ex: Dona Maria, que trabalha há 10 anos)</li>
+        <li><strong>Qual mensagem?</strong> (ex: "Esse mês desviamos 2 toneladas do aterro")</li>
+        <li><strong>Quanto tempo?</strong> (ex: vídeo de 15 segundos)</li>
+      </ul>
+    </div>
+  </div>
+
+  <hr class="divisor">
+
+  <h3 style="font-size:17px; margin-bottom:16px; color:var(--roxo);">Exemplos práticos de adaptação</h3>
+
+  <div class="card">
+    <div class="card-titulo">💡 Exemplo 1: "Antes e depois"</div>
+    <p><strong>Referência vista:</strong> perfil de decoração mostrando móvel restaurado</p>
+    <p style="margin-top:8px;"><strong>Adaptação para cooperativa:</strong> Filmagem de uma sacola de lixo chegando no galpão → mesma quantidade já separada em categorias diferentes, pesada na balança. Texto: "Isso que seria lixo virou matéria-prima."</p>
+  </div>
+
+  <div class="card">
+    <div class="card-titulo">💡 Exemplo 2: "História de pessoa"</div>
+    <p><strong>Referência vista:</strong> vídeo de empreendedor contando como começou o negócio</p>
+    <p style="margin-top:8px;"><strong>Adaptação para cooperativa:</strong> Um catador de 50 anos conta em 20 segundos: "Trabalho aqui há 8 anos. Já sustentei minha família com a reciclagem. A gente não coleta lixo — a gente salva material."</p>
+  </div>
+
+  <div class="card">
+    <div class="card-titulo">💡 Exemplo 3: "Curiosidade"</div>
+    <p><strong>Referência vista:</strong> post de curiosidade sobre animais marinhos</p>
+    <p style="margin-top:8px;"><strong>Adaptação para cooperativa:</strong> "Você sabia? Reciclar alumínio consome muito menos energia do que produzir alumínio novo — por isso ele vale mais no mercado. Hoje separamos 50 kg de latas aqui." Foto da pilha de latas.</p>
+    <p style="margin-top:6px; font-size:13px; color:var(--cinza-medio);">Dica: use apenas dados que você consegue confirmar. Evite números específicos se não tiver a fonte — a credibilidade da conta depende disso.</p>
+  </div>
+</div>
+
+<!-- ============================== -->
+<!-- SEÇÃO 3 — GRAVAR -->
+<!-- ============================== -->
+<div class="secao s3" id="s3">
+  <div class="secao-header">
+    <div class="secao-icone">📹</div>
+    <div class="secao-titulo-bloco">
+      <h2>Como gravar vídeos com celular simples</h2>
+      <p>Não precisa de câmera profissional. Precisa de luz, estabilidade e uma boa ideia.</p>
+    </div>
+  </div>
+
+  <div class="destaque destaque-amarelo">
+    <strong>☀️ Regra de ouro número 1</strong>
+    Boa iluminação faz mais diferença do que o modelo do celular. Gravando perto de uma janela aberta ou do lado de fora já melhora bastante a qualidade da imagem.
+  </div>
+
+  <h3 style="font-size:17px; margin-bottom:16px; color:var(--laranja);">Checklist antes de gravar</h3>
+
+  <ul class="checklist">
+    <li>A câmera está limpa? (limpe com a camiseta mesmo)</li>
+    <li>Tem luz? (de preferência janela aberta ou área ao ar livre)</li>
+    <li>O celular está firme? (apoie em algo ou peça alguém pra segurar)</li>
+    <li>O espaço está organizado minimamente ao fundo?</li>
+    <li>Você sabe o que vai dizer ou mostrar antes de apertar gravar?</li>
+  </ul>
+
+  <hr class="divisor">
+
+  <h3 style="font-size:17px; margin:0 0 16px; color:var(--laranja);">Como segurar o celular</h3>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-titulo">📱 Para vídeos de rosto (falando)</div>
+      <ul>
+        <li>Celular na altura dos olhos ou um pouco acima</li>
+        <li>Nunca apontando para cima (aparece o nariz)</li>
+        <li>Se tremer, apoie o cotovelo na parede ou mesa</li>
+        <li>Câmera frontal ou traseira — ambas funcionam</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-titulo">🏭 Para vídeos do galpão / material</div>
+      <ul>
+        <li>Filme na horizontal (paisagem) para ver mais</li>
+        <li>Vídeos verticais para Reels e TikTok (retrato)</li>
+        <li>Aproxime para mostrar detalhes do material</li>
+        <li>Afaste para mostrar o volume total coletado</li>
+      </ul>
+    </div>
+  </div>
+
+  <hr class="divisor">
+
+  <h3 style="font-size:17px; margin:0 0 16px; color:var(--laranja);">Tamanhos de vídeo recomendados</h3>
+
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-titulo">⚡ Ultra-curto — 5 a 15 segundos</div>
+      <p>Ideal para mostrar um único momento impactante. Uma lata sendo prensada. Uma balança marcando peso. Uma fala forte de 10 segundos.</p>
+      <p style="margin-top:8px;"><span class="tag tag-verde">TikTok</span><span class="tag tag-azul">Reels</span><span class="tag tag-amarelo">Stories</span></p>
+    </div>
+    <div class="card">
+      <div class="card-titulo">🎬 Curto — 15 a 30 segundos</div>
+      <p>Para mostrar um processo simples. Começa, meio e fim. Ex: chegada do material → triagem → pesagem. É o formato mais versátil.</p>
+      <p style="margin-top:8px;"><span class="tag tag-verde">TikTok</span><span class="tag tag-azul">Reels</span></p>
+    </div>
+    <div class="card">
+      <div class="card-titulo">📖 Médio — 30 a 60 segundos</div>
+      <p>Para histórias pessoais ou explicações. Um catador falando sobre seu trabalho. Uma cooperada explicando como separar. Use com moderação.</p>
+      <p style="margin-top:8px;"><span class="tag tag-azul">Reels</span><span class="tag tag-laranja">Facebook</span></p>
+    </div>
+  </div>
+
+  <hr class="divisor">
+
+  <h3 style="font-size:17px; margin:0 0 16px; color:var(--laranja);">Ideias prontas para gravar hoje</h3>
+
+  <div class="card">
+    <div class="card-titulo">🎯 10 ideias que você pode gravar amanhã de manhã</div>
+    <ol style="padding-left:20px; margin-top:8px;">
+      <li style="margin-bottom:6px;">Pesagem do material coletado na semana (com a balança)</li>
+      <li style="margin-bottom:6px;">Uma catadora apresentando o galpão em 20 segundos</li>
+      <li style="margin-bottom:6px;">Mostrar os tipos de material que chegam em um dia</li>
+      <li style="margin-bottom:6px;">Explicar em 15s o que acontece com o alumínio reciclado</li>
+      <li style="margin-bottom:6px;">Antes (saco de lixo) e depois (material separado e pronto)</li>
+      <li style="margin-bottom:6px;">Um catador contando há quanto tempo trabalha e por quê</li>
+      <li style="margin-bottom:6px;">Mostrar o que NÃO pode ser reciclado (surpreende as pessoas)</li>
+      <li style="margin-bottom:6px;">O barulho da prensa em funcionamento (30 segundos puros)</li>
+      <li style="margin-bottom:6px;">"Minha cooperativa atende [bairro] — você sabe separar certo?"</li>
+      <li>Comemoração de meta: "Esse mês batemos X toneladas! 🎉"</li>
+    </ol>
+  </div>
+</div>
+
+<!-- ============================== -->
+<!-- SEÇÃO 4 — EDITAR -->
+<!-- ============================== -->
+<div class="secao s4" id="s4">
+  <div class="secao-header">
+    <div class="secao-icone">✂️</div>
+    <div class="secao-titulo-bloco">
+      <h2>Como editar vídeos de forma extremamente simples</h2>
+      <p>Use o CapCut — é gratuito, está no celular e não exige nenhum conhecimento técnico.</p>
+    </div>
+  </div>
+
+  <div class="destaque" style="background:#FFE0E0; border-color:#C0392B; border-left:4px solid #C0392B;">
+    <strong>📲 Antes de começar</strong>
+    Baixe o <strong>CapCut</strong> na sua loja de aplicativos (Play Store ou App Store). A versão básica é gratuita e tem tudo que você precisa — cortar, colocar texto e exportar. Alguns recursos avançados são pagos, mas você não vai precisar deles. Se o CapCut não funcionar no seu celular, o próprio Instagram tem editor básico dentro do app que também serve.
+  </div>
+
+  <h3 style="font-size:17px; margin-bottom:16px; color:#C0392B;">Passo a passo no CapCut</h3>
+
+  <div class="passo p-vermelho">
+    <div class="passo-num">1</div>
+    <div class="passo-conteudo">
+      <strong>Abrir o CapCut e criar novo projeto</strong>
+      <p>Toque em "Novo projeto" → escolha o vídeo que você gravou na galeria do celular → toque em "Adicionar".</p>
+    </div>
+  </div>
+
+  <div class="passo p-vermelho">
+    <div class="passo-num">2</div>
+    <div class="passo-conteudo">
+      <strong>Cortar partes desnecessárias</strong>
+      <p>Arraste as bordas do vídeo na linha do tempo para cortar o começo e o fim. Jogue fora os primeiros segundos (quando você ainda estava posicionando o celular) e os últimos (quando já parou de falar).</p>
+    </div>
+  </div>
+
+  <div class="passo p-vermelho">
+    <div class="passo-num">3</div>
+    <div class="passo-conteudo">
+      <strong>Colocar texto na tela (legenda simples)</strong>
+      <p>Toque em "Texto" → "Adicionar texto" → escreva a mensagem principal. Use letras grandes, que apareçam bem na tela pequena. Exemplos de textos simples:</p>
+      <ul>
+        <li>"Esse mês: 2 toneladas desviadas do aterro 💚"</li>
+        <li>"Você sabe separar? A gente te ensina!"</li>
+        <li>"Somos a Cooperativa [Nome] — em [Cidade]"</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="passo p-vermelho">
+    <div class="passo-num">4</div>
+    <div class="passo-conteudo">
+      <strong>Adicionar música (opcional)</strong>
+      <p>Toque em "Áudio" → "Músicas" → escolha uma música do tema "feliz" ou "motivacional". Deixe o volume baixo se tiver alguém falando no vídeo. Se não souber, pule essa parte — não é obrigatório.</p>
+    </div>
+  </div>
+
+  <div class="passo p-vermelho">
+    <div class="passo-num">5</div>
+    <div class="passo-conteudo">
+      <strong>Exportar e salvar no celular</strong>
+      <p>Toque na seta para cima (↑) no canto superior direito → toque "Salvar" ou "Exportar". O vídeo vai para a galeria do celular e aí você já pode postar no Instagram ou TikTok.</p>
+    </div>
+  </div>
+
+  <hr class="divisor">
+
+  <div class="destaque destaque-verde">
+    <strong>✅ Alternativa ainda mais simples: editar direto no Instagram</strong>
+    Ao criar um Reel no Instagram, o próprio app permite cortar o vídeo, colocar texto e adicionar música — tudo sem sair do aplicativo. Se o CapCut parecer complicado no início, comece assim.
+  </div>
+
+  <div class="card" style="margin-top:16px;">
+    <div class="card-titulo">🚫 O que NÃO precisa fazer</div>
+    <ul>
+      <li>Não precisa de transições elaboradas — corte simples está ótimo</li>
+      <li>Não precisa de vinheta de abertura</li>
+      <li>Não precisa de efeitos especiais</li>
+      <li>Não precisa de narração em off com voz gravada separada</li>
+      <li>Não precisa que fique perfeito — o importante é postar</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============================== -->
+<!-- SEÇÃO 5 — CRONOGRAMA -->
+<!-- ============================== -->
+<div class="secao s5" id="s5">
+  <div class="secao-header">
+    <div class="secao-icone">📅</div>
+    <div class="secao-titulo-bloco">
+      <h2>Cronograma de postagens realista</h2>
+      <p>Escolha o nível que cabe na sua rotina. Consistência é mais importante que quantidade.</p>
+    </div>
+  </div>
+
+  <div class="nivel-bloco n-minimo">
+    <div class="nivel-titulo">🔵 NÍVEL MÍNIMO — Quase sem esforço</div>
+    <p style="font-size:14px; margin-bottom:12px; color:var(--cinza-medio);">Para quem está começando ou tem muito pouco tempo disponível. Mantém o perfil ativo, mas o crescimento será lento.</p>
+    <table class="tabela-cronograma">
+      <tr>
+        <th>Frequência</th>
+        <th>O que postar</th>
+        <th>Tempo gasto</th>
+      </tr>
+      <tr>
+        <td><strong>1 post por semana</strong></td>
+        <td>Foto ou vídeo de um momento do galpão com legenda simples</td>
+        <td>~20 min</td>
+      </tr>
+      <tr>
+        <td><strong>1 Story por semana</strong></td>
+        <td>Resultado da semana em número simples: "Coletamos X kg hoje"</td>
+        <td>~5 min</td>
+      </tr>
+    </table>
+    <div class="destaque destaque-azul" style="margin-top:16px;">
+      <strong>📌 Para o nível mínimo</strong>
+      Reserve 30 minutos toda segunda-feira de manhã. Grava um vídeo rápido do que tem no galpão. Edita com o CapCut (5 min). Posta.
+    </div>
+  </div>
+
+  <div class="nivel-bloco n-ideal">
+    <div class="nivel-titulo">🟢 NÍVEL IDEAL — Boa consistência</div>
+    <p style="font-size:14px; margin-bottom:12px; color:var(--cinza-medio);">Para cooperativas que já querem crescer e criar comunidade. O ponto de equilíbrio entre esforço e resultado.</p>
+    <table class="tabela-cronograma">
+      <tr>
+        <th>Dia</th>
+        <th>Tipo de conteúdo</th>
+        <th>Formato</th>
+      </tr>
+      <tr>
+        <td><strong>Segunda-feira</strong></td>
+        <td>Bastidor da semana — "começando mais uma semana!"</td>
+        <td>Vídeo curto (15s)</td>
+      </tr>
+      <tr>
+        <td><strong>Quarta-feira</strong></td>
+        <td>Conteúdo educativo — como separar, curiosidade, dica</td>
+        <td>Foto + legenda ou vídeo</td>
+      </tr>
+      <tr>
+        <td><strong>Sexta-feira</strong></td>
+        <td>Resultado da semana — kg coletados, conquista, agradecimento</td>
+        <td>Foto ou vídeo (20s)</td>
+      </tr>
+      <tr>
+        <td><strong>3 a 5 dias/semana</strong></td>
+        <td>Story rápido — qualquer momento do trabalho (não precisa ser todo dia)</td>
+        <td>Foto ou vídeo espontâneo</td>
+      </tr>
+    </table>
+    <div class="destaque destaque-verde" style="margin-top:16px;">
+      <strong>📌 Para o nível ideal</strong>
+      Grave segunda, quarta e sexta nas primeiras horas do trabalho. 10 minutos de gravação + 10 minutos de edição básica = post pronto. Stories são espontâneos — não precisam ser editados.
+    </div>
+  </div>
+
+  <div class="nivel-bloco n-avancado">
+    <div class="nivel-titulo">🟠 NÍVEL AVANÇADO — Crescimento mais rápido</div>
+    <p style="font-size:14px; margin-bottom:12px; color:var(--cinza-medio);">Para cooperativas com alguém dedicado à comunicação ou com apoio externo. Aumenta as chances de crescimento, mas não é garantia — depende também do contexto local e do conteúdo.</p>
+    <table class="tabela-cronograma">
+      <tr>
+        <th>Frequência</th>
+        <th>O que postar</th>
+      </tr>
+      <tr>
+        <td><strong>5 posts/semana</strong></td>
+        <td>Bastidor, educativo, impacto, história de catador, curiosidade — um por dia</td>
+      </tr>
+      <tr>
+        <td><strong>Stories diários</strong></td>
+        <td>Momentos espontâneos, enquetes, "sabia que…", bastidores rápidos</td>
+      </tr>
+      <tr>
+        <td><strong>1 Reel por semana</strong></td>
+        <td>Vídeo com mais cuidado — história de cooperado, resultado mensal</td>
+      </tr>
+      <tr>
+        <td><strong>1 Live por mês</strong></td>
+        <td>Apresentar a cooperativa ao vivo, tirar dúvidas sobre reciclagem</td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<!-- ============================== -->
+<!-- SEÇÃO 6 — ROTINA SEMANAL -->
+<!-- ============================== -->
+<div class="secao s6" id="s6">
+  <div class="secao-header">
+    <div class="secao-icone">🔁</div>
+    <div class="secao-titulo-bloco">
+      <h2>Rotina semanal completa — passo a passo</h2>
+      <p>Uma semana de postagens resolvida em blocos simples. Repita toda semana.</p>
+    </div>
+  </div>
+
+  <div class="destaque destaque-amarelo">
+    <strong>⚙️ Como usar esta rotina</strong>
+    Escolha um responsável na cooperativa pela comunicação. Pode ser qualquer pessoa — não precisa saber nada de tecnologia. Só precisa ter celular e seguir esse roteiro.
+  </div>
+
+  <hr class="divisor">
+
+  <!-- DIA 1 -->
+  <div class="card" style="margin-bottom:20px;">
+    <div class="dia-semana">Segunda-feira — DIA DE GRAVAR</div>
+    <div class="card-titulo" style="margin-bottom:12px;">📹 Reservar 20 a 30 minutos para gravar tudo da semana</div>
+    <ul class="checklist">
+      <li>Pense nos 3 posts da semana (bastidor / educativo / resultado)</li>
+      <li>Grave o vídeo de bastidor agora mesmo (o galpão, as pessoas, o trabalho)</li>
+      <li>Tire 2 ou 3 fotos do material chegando ou sendo separado</li>
+      <li>Se tiver cooperado disponível, grave 20s dele falando algo sobre o trabalho</li>
+      <li>Salve tudo numa pasta "posts da semana" na galeria</li>
+    </ul>
+    <div class="exemplo-box" style="margin-top:12px;">
+      <strong>🎯 Meta de segunda:</strong> Sair da segunda com pelo menos 3 vídeos ou fotos gravados para a semana toda.
+    </div>
+  </div>
+
+  <!-- DIA 2 -->
+  <div class="card" style="margin-bottom:20px;">
+    <div class="dia-semana">Terça-feira — DIA DE EDITAR</div>
+    <div class="card-titulo" style="margin-bottom:12px;">✂️ Reservar 30 minutos para editar e preparar os posts</div>
+    <ul class="checklist">
+      <li>Abra o CapCut e edite o vídeo de bastidor (cortar início/fim + texto simples)</li>
+      <li>Prepare a legenda do post de quarta (curiosidade ou dica — escreva no bloco de notas do celular)</li>
+      <li>Guarde os vídeos editados prontos para postar</li>
+    </ul>
+    <div class="exemplo-box" style="margin-top:12px;">
+      <strong>🎯 Meta de terça:</strong> Ter pelo menos 2 conteúdos prontos e aguardando para postar.
+    </div>
+  </div>
+
+  <!-- DIA 3 -->
+  <div class="card" style="margin-bottom:20px;">
+    <div class="dia-semana">Quarta-feira — DIA DE POSTAR #1</div>
+    <div class="card-titulo" style="margin-bottom:12px;">📤 Postar o conteúdo educativo</div>
+    <ul class="checklist">
+      <li>Poste o conteúdo de curiosidade ou dica (foto ou vídeo curto)</li>
+      <li>Use hashtags simples: #reciclagem #cooperativa #sustentabilidade + nome da sua cidade</li>
+      <li>Responda comentários se aparecer algum (mesmo que seja só um emoji)</li>
+      <li>Poste um Story rápido durante o dia (um momento espontâneo do galpão)</li>
+    </ul>
+  </div>
+
+  <!-- DIA 4 -->
+  <div class="card" style="margin-bottom:20px;">
+    <div class="dia-semana">Quinta-feira — DIA DE RESPONDER</div>
+    <div class="card-titulo" style="margin-bottom:12px;">💬 Cuidar do relacionamento com quem segue</div>
+    <ul class="checklist">
+      <li>Responda todos os comentários e mensagens que chegaram essa semana</li>
+      <li>Curta os comentários mesmo se não souber o que responder</li>
+      <li>Se alguém marcou a cooperativa em alguma coisa, compartilhe nos Stories</li>
+      <li>Poste um Story rápido do trabalho de hoje</li>
+    </ul>
+    <div class="destaque destaque-verde" style="margin-top:12px;">
+      <strong>💡 Por que responder ajuda</strong>
+      Responder comentários e mensagens aumenta a interação do seu perfil, o que tende a ajudar nos algoritmos do Instagram e do TikTok. Mas o efeito não é imediato nem garantido — o mais importante é criar um relacionamento real com quem te segue.
+    </div>
+  </div>
+
+  <!-- DIA 5 -->
+  <div class="card" style="margin-bottom:20px;">
+    <div class="dia-semana">Sexta-feira — DIA DE POSTAR #2 + RESULTADO</div>
+    <div class="card-titulo" style="margin-bottom:12px;">🏆 Mostrar o que a cooperativa fez na semana</div>
+    <ul class="checklist">
+      <li>Poste o resultado da semana: "Coletamos X kg essa semana 💚"</li>
+      <li>Se tiver vídeo de bastidor editado, poste também</li>
+      <li>Stories com clima de "boa semana" — pode ser informal e descontraído</li>
+      <li>Anote mentalmente ou no papel: "o que funcionou essa semana? O que poderia melhorar?"</li>
+    </ul>
+  </div>
+
+  <!-- FIM DE SEMANA -->
+  <div class="card" style="background:var(--verde-claro); border-color:var(--verde);">
+    <div class="dia-semana" style="background:var(--verde);">Fim de semana — DESCANSO E INSPIRAÇÃO</div>
+    <div class="card-titulo" style="margin-bottom:12px; color:var(--verde);">😌 Não precisa postar todo dia</div>
+    <p style="font-size:14px; color:var(--cinza-medio);">Use o fim de semana para navegar no Instagram ou TikTok e <strong>salvar novas ideias</strong> para a semana seguinte. Guarde 3 referências novas. Isso faz toda a diferença na segunda quando você for gravar.</p>
+  </div>
+
+  <hr class="divisor">
+
+  <h3 style="font-size:17px; margin-bottom:16px; color:#B7770D;">Perguntas frequentes de quem está começando</h3>
+
+  <div class="card">
+    <div class="card-titulo">❓ "Não tenho quem grave comigo"</div>
+    <p>Apoie o celular na parede ou numa caixa. Grave sozinha. Câmera frontal funciona muito bem. Você não precisa aparecer — o material e o galpão já são suficientes.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-titulo">❓ "Tenho vergonha de aparecer"</div>
+    <p>Comece sem aparecer. Filme o material, as mãos trabalhando, a balança. Quando estiver mais confortável, aparece. Não é obrigatório mostrar o rosto.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-titulo">❓ "E se o vídeo ficar feio?"</div>
+    <p>Posta assim mesmo. Vídeos "imperfeitos" com conteúdo verdadeiro engajam muito mais do que vídeos bonitos mas sem história. O público entende e respeita a autenticidade.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-titulo">❓ "Quando vou ver resultado?"</div>
+    <p>Depende do tamanho da sua cidade, do público que já te segue e de quantas pessoas já usam as redes por perto. Em geral, após 2 a 3 meses de postagem consistente você começa a notar pequenas mudanças — alguém que viu um post e mandou mensagem, uma escola que pediu visita, um vizinho que começou a separar. Crescimento de seguidores é mais lento e imprevisível. O mais importante é medir pelo impacto real na cooperativa, não pelo número de seguidores.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-titulo">❓ "Meu celular é muito ruim"</div>
+    <p>Se o celular tem câmera e internet, é suficiente. A luz natural resolve 80% do problema de qualidade de imagem. Grave perto de janela aberta ou do lado de fora do galpão.</p>
+  </div>
+</div>
+
+<!-- ============================== -->
+<!-- SEÇÃO 7 — BIBLIOTECA DE IDEIAS -->
+<!-- ============================== -->
+<div class="secao s1" id="s7">
+  <div class="secao-header">
+    <div class="secao-icone">📚</div>
+    <div class="secao-titulo-bloco">
+      <h2>Biblioteca de 80 ideias de conteúdo</h2>
+      <p>Quando bater aquele "não sei o que postar hoje" — abra esta página, escolha uma ideia e execute.</p>
+    </div>
+  </div>
+
+  <div class="destaque destaque-azul">
+    <strong>💡 Como usar esta biblioteca</strong>
+    Não precisa seguir em ordem. Toda vez que estiver sem ideia, abra aqui, escolha qualquer número e poste. Guarde as que mais gostou marcando com uma caneta.
+  </div>
+
+  <!-- CATEGORIA 1 -->
+  <h3 style="font-size:16px; margin:24px 0 12px; color:var(--azul); display:flex; align-items:center; gap:8px;">🎬 Bastidores do dia a dia <span style="font-size:12px; font-weight:400; color:var(--cinza-medio);">(ideias 1 a 10)</span></h3>
+  <div class="card">
+    <ol style="padding-left:20px; columns:2; column-gap:24px;">
+      <li style="margin-bottom:7px;">Um dia de trabalho da cooperativa em 30 segundos</li>
+      <li style="margin-bottom:7px;">Mostrar como é a chegada do material de manhã cedo</li>
+      <li style="margin-bottom:7px;">O galpão vazio antes do trabalho começar</li>
+      <li style="margin-bottom:7px;">O galpão cheio no meio do dia</li>
+      <li style="margin-bottom:7px;">Mostrar as ferramentas usadas na triagem</li>
+      <li style="margin-bottom:7px;">Como é o momento do almoço da equipe</li>
+      <li style="margin-bottom:7px;">A prensa em funcionamento (só o som e a imagem)</li>
+      <li style="margin-bottom:7px;">O caminhão descarregando o material coletado</li>
+      <li style="margin-bottom:7px;">A mesa de triagem cheia de material para separar</li>
+      <li style="margin-bottom:7px;">O carrinho de catador sendo empurrado — o trabalho de perto</li>
+    </ol>
+  </div>
+
+  <!-- CATEGORIA 2 -->
+  <h3 style="font-size:16px; margin:24px 0 12px; color:#C0392B; display:flex; align-items:center; gap:8px;">🔄 Antes e depois <span style="font-size:12px; font-weight:400; color:var(--cinza-medio);">(ideias 11 a 20)</span></h3>
+  <div class="card">
+    <ol start="11" style="padding-left:20px; columns:2; column-gap:24px;">
+      <li style="margin-bottom:7px;">Material chegando no saco → separado por tipo</li>
+      <li style="margin-bottom:7px;">Lata amassada → lata prensada em fardo</li>
+      <li style="margin-bottom:7px;">Garrafa PET suja → limpa e pronta para venda</li>
+      <li style="margin-bottom:7px;">Pilha de papelão solto → fardo organizado</li>
+      <li style="margin-bottom:7px;">O galpão bagunçado segunda-feira → organizado sexta</li>
+      <li style="margin-bottom:7px;">Lixo contaminado (não reciclável) → o que deveria ser</li>
+      <li style="margin-bottom:7px;">Vidro sujo → limpo e separado por cor</li>
+      <li style="margin-bottom:7px;">Papelão molhado (não reciclável) → como evitar</li>
+      <li style="margin-bottom:7px;">O resultado em kg: semana 1 vs semana 4 do mês</li>
+      <li style="margin-bottom:7px;">Uma rua após coleta seletiva vs sem coleta</li>
+    </ol>
+  </div>
+
+  <!-- CATEGORIA 3 -->
+  <h3 style="font-size:16px; margin:24px 0 12px; color:var(--roxo); display:flex; align-items:center; gap:8px;">❓ Curiosidades sobre reciclagem <span style="font-size:12px; font-weight:400; color:var(--cinza-medio);">(ideias 21 a 30)</span></h3>
+  <div class="card">
+    <ol start="21" style="padding-left:20px; columns:2; column-gap:24px;">
+      <li style="margin-bottom:7px;">Quanto tempo leva para uma garrafa PET se decompor? (séculos — o número exato varia, mas o ponto é: não desaparece na sua vida)</li>
+      <li style="margin-bottom:7px;">1 kg de alumínio reciclado economiza quanta energia?</li>
+      <li style="margin-bottom:7px;">O que acontece com uma latinha depois que ela sai daqui?</li>
+      <li style="margin-bottom:7px;">Por que papelão molhado não pode ser reciclado?</li>
+      <li style="margin-bottom:7px;">Qual material vale mais por kg? (ranking surpresa)</li>
+      <li style="margin-bottom:7px;">O que é triagem? Explicar em 20 segundos</li>
+      <li style="margin-bottom:7px;">Quantas garrafas PET podem virar fio para tecido? (pesquise junto com sua equipe — os números variam por fabricante)</li>
+      <li style="margin-bottom:7px;">A tampa da garrafa — cada cooperativa tem uma orientação diferente (separar ou deixar junto). Explique como funciona na sua.</li>
+      <li style="margin-bottom:7px;">O que é um catador? Quem são essas pessoas de verdade?</li>
+      <li style="margin-bottom:7px;">Qual é o material mais reciclado no Brasil?</li>
+    </ol>
+  </div>
+
+  <!-- CATEGORIA 4 -->
+  <h3 style="font-size:16px; margin:24px 0 12px; color:var(--verde); display:flex; align-items:center; gap:8px;">🌱 Impacto ambiental <span style="font-size:12px; font-weight:400; color:var(--cinza-medio);">(ideias 31 a 40)</span></h3>
+  <div class="card">
+    <ol start="31" style="padding-left:20px; columns:2; column-gap:24px;">
+      <li style="margin-bottom:7px;">Toneladas desviadas do aterro neste mês</li>
+      <li style="margin-bottom:7px;">Impacto ambiental do mês: mostrar os dados que você tem (kg, toneladas) e deixar o número falar por si</li>
+      <li style="margin-bottom:7px;">CO₂ que deixou de ser gerado — use apenas se tiver acesso a uma ferramenta de cálculo confiável (ex: calculadora do CEMPRE ou parceiro técnico)</li>
+      <li style="margin-bottom:7px;">O aterro sanitário — o que acontece lá e por que evitar</li>
+      <li style="margin-bottom:7px;">Quanto tempo leva o lixo orgânico para se decompor?</li>
+      <li style="margin-bottom:7px;">O que aconteceria se a cooperativa parasse por 1 semana?</li>
+      <li style="margin-bottom:7px;">Resultado acumulado do ano: total em toneladas</li>
+      <li style="margin-bottom:7px;">Comparação: aterro x reciclagem em termos de espaço</li>
+      <li style="margin-bottom:7px;">O lixo no oceano — o que vocês estão evitando</li>
+      <li style="margin-bottom:7px;">Meta ambiental do mês — e se vão bater ou não</li>
+    </ol>
+  </div>
+
+  <!-- CATEGORIA 5 -->
+  <h3 style="font-size:16px; margin:24px 0 12px; color:var(--laranja); display:flex; align-items:center; gap:8px;">👤 Pessoas da cooperativa <span style="font-size:12px; font-weight:400; color:var(--cinza-medio);">(ideias 41 a 50)</span></h3>
+  <div class="card">
+    <ol start="41" style="padding-left:20px; columns:2; column-gap:24px;">
+      <li style="margin-bottom:7px;">Apresentar cada catador pelo primeiro nome + tempo de cooperativa</li>
+      <li style="margin-bottom:7px;">"Pergunta rápida" — catador responde em 10 segundos</li>
+      <li style="margin-bottom:7px;">Quem é a pessoa mais nova na cooperativa?</li>
+      <li style="margin-bottom:7px;">Quem está há mais tempo? Qual é a história dela?</li>
+      <li style="margin-bottom:7px;">Mostrar as mãos de quem trabalha (sem mostrar o rosto)</li>
+      <li style="margin-bottom:7px;">O que cada um faz? Dividir as funções para o público</li>
+      <li style="margin-bottom:7px;">Aniversário de cooperado — celebrar nas redes</li>
+      <li style="margin-bottom:7px;">Conquista pessoal — alguém terminou o ensino médio, etc.</li>
+      <li style="margin-bottom:7px;">O que as cooperadas fazem fora do trabalho?</li>
+      <li style="margin-bottom:7px;">Dia das mães, dos pais, do trabalhador — com rostos reais</li>
+    </ol>
+  </div>
+
+  <!-- CATEGORIA 6 -->
+  <h3 style="font-size:16px; margin:24px 0 12px; color:#7D5A00; display:flex; align-items:center; gap:8px;">💛 Histórias reais <span style="font-size:12px; font-weight:400; color:var(--cinza-medio);">(ideias 51 a 60)</span></h3>
+  <div class="card">
+    <ol start="51" style="padding-left:20px; columns:2; column-gap:24px;">
+      <li style="margin-bottom:7px;">Como a cooperativa foi fundada — resumo em 1 minuto</li>
+      <li style="margin-bottom:7px;">O maior desafio que já enfrentaram e como superaram</li>
+      <li style="margin-bottom:7px;">Uma história de superação de um cooperado específico</li>
+      <li style="margin-bottom:7px;">O dia mais difícil da cooperativa — contar com honestidade</li>
+      <li style="margin-bottom:7px;">A primeira vez que bateram uma meta — como foi?</li>
+      <li style="margin-bottom:7px;">Quando alguém de fora ajudou — parceria, doação, apoio</li>
+      <li style="margin-bottom:7px;">Um momento que fez todo mundo se orgulhar</li>
+      <li style="margin-bottom:7px;">A história de como alguém entrou na cooperativa</li>
+      <li style="margin-bottom:7px;">O que a cooperativa representa para a família de um cooperado</li>
+      <li style="margin-bottom:7px;">Um dia que foi difícil — ser honesto também engaja</li>
+    </ol>
+  </div>
+
+  <!-- CATEGORIA 7 -->
+  <h3 style="font-size:16px; margin:24px 0 12px; color:#C0392B; display:flex; align-items:center; gap:8px;">🚫 Mitos e verdades <span style="font-size:12px; font-weight:400; color:var(--cinza-medio);">(ideias 61 a 70)</span></h3>
+  <div class="card">
+    <ol start="61" style="padding-left:20px; columns:2; column-gap:24px;">
+      <li style="margin-bottom:7px;">"Caixinha de leite (Tetra Pak) pode ser reciclada?" — a resposta depende da sua cooperativa. Algumas aceitam, outras não têm equipamento. Explique como funciona no seu caso.</li>
+      <li style="margin-bottom:7px;">"Vidro pode misturar com qualquer coisa" — MITO</li>
+      <li style="margin-bottom:7px;">"Embalagem suja pode ir para reciclagem" — MITO</li>
+      <li style="margin-bottom:7px;">"Papel higiênico usado pode ser reciclado" — MITO</li>
+      <li style="margin-bottom:7px;">"Lata de spray pode ser reciclada" — depende, explicar</li>
+      <li style="margin-bottom:7px;">"Todo plástico com símbolo de reciclagem é reciclável" — MITO. O símbolo indica o tipo de resina, não que sua cooperativa aceita. Cada local tem o que consegue processar.</li>
+      <li style="margin-bottom:7px;">"Catador é quem não achou emprego" — MITO, responder com orgulho</li>
+      <li style="margin-bottom:7px;">"Reciclagem não faz diferença" — desmontar com dados reais</li>
+      <li style="margin-bottom:7px;">"Cooperativa de reciclagem não é empresa de verdade" — MITO</li>
+      <li style="margin-bottom:7px;">"Separar lixo dá muito trabalho" — verdade ou desculpa?</li>
+    </ol>
+  </div>
+
+  <!-- CATEGORIA 8 -->
+  <h3 style="font-size:16px; margin:24px 0 12px; color:var(--cinza-medio); display:flex; align-items:center; gap:8px;">⚙️ Processos de reciclagem <span style="font-size:12px; font-weight:400; color:var(--cinza-medio);">(ideias 71 a 80)</span></h3>
+  <div class="card">
+    <ol start="71" style="padding-left:20px; columns:2; column-gap:24px;">
+      <li style="margin-bottom:7px;">Como funciona a triagem do zero ao fim</li>
+      <li style="margin-bottom:7px;">O que acontece com o alumínio depois que sai daqui</li>
+      <li style="margin-bottom:7px;">O processo do papelão: chegada → fardo → venda</li>
+      <li style="margin-bottom:7px;">Como a prensa funciona — filmagem ao vivo</li>
+      <li style="margin-bottom:7px;">Por que a balança é tão importante para a cooperativa</li>
+      <li style="margin-bottom:7px;">O que é uma cooperativa de reciclagem em 60 segundos</li>
+      <li style="margin-bottom:7px;">Como o material é pesado e o pagamento é feito</li>
+      <li style="margin-bottom:7px;">O que acontece com o material rejeitado (não reciclável)</li>
+      <li style="margin-bottom:7px;">Como é feita a rota de coleta no bairro</li>
+      <li style="margin-bottom:7px;">Da coleta à venda: o caminho completo do material em 1 vídeo</li>
+    </ol>
+  </div>
+
+  <div class="destaque destaque-verde" style="margin-top:24px;">
+    <strong>🔖 Dica de organização</strong>
+    Imprima esta página e cole no galpão. Quando faltar ideia, a pessoa responsável pela comunicação chega aqui, escolhe um número e já sabe o que gravar ou fotografar naquele dia.
+  </div>
+</div>
+
+<!-- ============================== -->
+<!-- SEÇÃO 8 — ROTEIROS PRONTOS -->
+<!-- ============================== -->
+<div class="secao s2" id="s8">
+  <div class="secao-header">
+    <div class="secao-icone">🎙️</div>
+    <div class="secao-titulo-bloco">
+      <h2>20 roteiros prontos para vídeos</h2>
+      <p>Não sabe o que falar na frente da câmera? Aqui estão roteiros prontos. Leia uma vez, grave, pronto.</p>
+    </div>
+  </div>
+
+  <div class="destaque destaque-roxo">
+    <strong>📖 Como usar os roteiros</strong>
+    Cada roteiro tem: o que filmar em cada cena, o texto que aparece na tela e a fala opcional (se quiser falar no vídeo). Você não precisa decorar — releia antes de gravar.
+  </div>
+
+  <div style="display:grid; gap:16px;">
+
+    <div class="card" style="border-left:4px solid var(--roxo);">
+      <div class="card-titulo" style="color:var(--roxo);">🎬 Roteiro 1 — O que acontece com sua garrafa PET?</div>
+      <table style="width:100%; font-size:13.5px; border-collapse:collapse; margin-top:10px;">
+        <tr style="background:var(--cinza-claro);">
+          <th style="padding:8px 10px; text-align:left; width:25%;">Cena</th>
+          <th style="padding:8px 10px; text-align:left; width:35%;">O que filmar</th>
+          <th style="padding:8px 10px; text-align:left;">Texto na tela</th>
+        </tr>
+        <tr><td style="padding:8px 10px; border-bottom:1px solid var(--borda);">Abertura</td><td style="padding:8px 10px; border-bottom:1px solid var(--borda);">Segurar uma garrafa PET na mão</td><td style="padding:8px 10px; border-bottom:1px solid var(--borda);">"Você sabe para onde vai sua garrafa PET?"</td></tr>
+        <tr><td style="padding:8px 10px; border-bottom:1px solid var(--borda);">Cena 2</td><td style="padding:8px 10px; border-bottom:1px solid var(--borda);">A garrafa sendo separada na triagem</td><td style="padding:8px 10px; border-bottom:1px solid var(--borda);">"Ela chega aqui na cooperativa"</td></tr>
+        <tr><td style="padding:8px 10px; border-bottom:1px solid var(--borda);">Cena 3</td><td style="padding:8px 10px; border-bottom:1px solid var(--borda);">Fardo de PET prensado</td><td style="padding:8px 10px; border-bottom:1px solid var(--borda);">"Vira um fardo de material limpo"</td></tr>
+        <tr><td style="padding:8px 10px;">Final</td><td style="padding:8px 10px;">Nome e cidade da cooperativa</td><td style="padding:8px 10px;">"E volta para a indústria como matéria-prima nova 💚"</td></tr>
+      </table>
+    </div>
+
+    <div class="card" style="border-left:4px solid var(--roxo);">
+      <div class="card-titulo" style="color:var(--roxo);">🎬 Roteiro 2 — Apresentação da cooperativa (30 segundos)</div>
+      <table style="width:100%; font-size:13.5px; border-collapse:collapse; margin-top:10px;">
+        <tr style="background:var(--cinza-claro);">
+          <th style="padding:8px 10px; text-align:left; width:25%;">Cena</th>
+          <th style="padding:8px 10px; text-align:left; width:35%;">O que filmar</th>
+          <th style="padding:8px 10px; text-align:left;">Texto / Fala</th>
+        </tr>
+        <tr><td style="padding:8px 10px; border-bottom:1px solid var(--borda);">Abertura</td><td style="padding:8px 10px; border-bottom:1px solid var(--borda);">Vista geral do galpão</td><td style="padding:8px 10px; border-bottom:1px solid var(--borda);">"Aqui é onde a reciclagem acontece de verdade"</td></tr>
+        <tr><td style="padding:8px 10px; border-bottom:1px solid var(--borda);">Cena 2</td><td style="padding:8px 10px; border-bottom:1px solid var(--borda);">Equipe trabalhando (de longe ou de perto)</td><td style="padding:8px 10px; border-bottom:1px solid var(--borda);">"Somos [X] pessoas que vivem da reciclagem em [cidade]"</td></tr>
+        <tr><td style="padding:8px 10px; border-bottom:1px solid var(--borda);">Cena 3</td><td style="padding:8px 10px; border-bottom:1px solid var(--borda);">Material separado organizado</td><td style="padding:8px 10px; border-bottom:1px solid var(--borda);">"Todo mês desviamos [X] toneladas do aterro"</td></tr>
+        <tr><td style="padding:8px 10px;">Final</td><td style="padding:8px 10px;">Logo ou nome no galpão</td><td style="padding:8px 10px;">"Segue a gente e ajude a fazer a diferença 💚"</td></tr>
+      </table>
+    </div>
+
+    <div class="card" style="border-left:4px solid var(--roxo);">
+      <div class="card-titulo" style="color:var(--roxo);">🎬 Roteiro 3 — História de um catador (versão curta)</div>
+      <div class="exemplo-box" style="margin-top:10px;">
+        <strong>Fala sugerida (dizer olhando para a câmera, 20–30 segundos):</strong><br><br>
+        "Meu nome é [nome]. Trabalho aqui na cooperativa há [X anos]. Antes eu [situação anterior — ex: catava na rua, trabalhava em outro lugar]. Hoje eu tenho renda, tenho horário, tenho companheiros de trabalho. A reciclagem não é só sustentabilidade — é o que coloca comida na mesa da minha família."
+      </div>
+      <p style="margin-top:10px; font-size:13.5px; color:var(--cinza-medio);">Texto na tela: nome e anos na cooperativa. Não precisa editar muito — a fala sincera já é o conteúdo.</p>
+    </div>
+
+    <div class="card" style="border-left:4px solid var(--roxo);">
+      <div class="card-titulo" style="color:var(--roxo);">🎬 Roteiro 4 — Como separar o lixo em casa (educativo)</div>
+      <table style="width:100%; font-size:13.5px; border-collapse:collapse; margin-top:10px;">
+        <tr style="background:var(--cinza-claro);">
+          <th style="padding:8px 10px; text-align:left; width:25%;">Cena</th>
+          <th style="padding:8px 10px; text-align:left;">O que filmar + texto</th>
+        </tr>
+        <tr><td style="padding:8px 10px; border-bottom:1px solid var(--borda);">1</td><td style="padding:8px 10px; border-bottom:1px solid var(--borda);">Fala: "3 coisas que você pode fazer em casa agora mesmo para ajudar a reciclagem"</td></tr>
+        <tr><td style="padding:8px 10px; border-bottom:1px solid var(--borda);">2</td><td style="padding:8px 10px; border-bottom:1px solid var(--borda);">Mostrar: "1. Enxaguar as embalagens antes de jogar fora"</td></tr>
+        <tr><td style="padding:8px 10px; border-bottom:1px solid var(--borda);">3</td><td style="padding:8px 10px; border-bottom:1px solid var(--borda);">Mostrar: "2. Separar o orgânico do reciclável em sacolas diferentes"</td></tr>
+        <tr><td style="padding:8px 10px; border-bottom:1px solid var(--borda);">4</td><td style="padding:8px 10px; border-bottom:1px solid var(--borda);">Mostrar: "3. Amassas as embalagens para ocupar menos espaço"</td></tr>
+        <tr><td style="padding:8px 10px;">Final</td><td style="padding:8px 10px;">"Você faz isso? Conta pra gente nos comentários! 👇"</td></tr>
+      </table>
+    </div>
+
+    <div class="card" style="border-left:4px solid var(--roxo);">
+      <div class="card-titulo" style="color:var(--roxo);">🎬 Roteiro 5 — Resultado do mês (celebração)</div>
+      <div class="exemplo-box" style="margin-top:10px;">
+        <strong>Fala sugerida (20 segundos, sorrindo):</strong><br><br>
+        "Esse mês a gente coletou [X] toneladas de material reciclável aqui na [nome da cooperativa]. Isso são [X] toneladas que não foram para o aterro. Obrigada a todo mundo que separa o lixo em casa — vocês fazem parte disso também. Nos vemos no mês que vem!"
+      </div>
+      <p style="margin-top:10px; font-size:13.5px; color:var(--cinza-medio);">Pode filmar na frente dos fardos de material do mês. Imagem de impacto visual imediato.</p>
+    </div>
+
+    <div class="card" style="border-left:4px solid var(--roxo);">
+      <div class="card-titulo" style="color:var(--roxo);">🎬 Roteiro 6 — Mito ou Verdade (formato dinâmico)</div>
+      <table style="width:100%; font-size:13.5px; border-collapse:collapse; margin-top:10px;">
+        <tr style="background:var(--cinza-claro);"><th style="padding:8px 10px; text-align:left;">Estrutura</th><th style="padding:8px 10px; text-align:left;">Conteúdo</th></tr>
+        <tr><td style="padding:8px 10px; border-bottom:1px solid var(--borda);">Texto inicial</td><td style="padding:8px 10px; border-bottom:1px solid var(--borda);">"MITO OU VERDADE? 🤔 Embalagem suja pode ir para reciclagem?"</td></tr>
+        <tr><td style="padding:8px 10px; border-bottom:1px solid var(--borda);">Pausa de 2 segundos</td><td style="padding:8px 10px; border-bottom:1px solid var(--borda);">Câmera parada — gera suspense</td></tr>
+        <tr><td style="padding:8px 10px; border-bottom:1px solid var(--borda);">Resposta</td><td style="padding:8px 10px; border-bottom:1px solid var(--borda);">Texto em vermelho: "🚫 MITO. Embalagem suja contamina todo o material ao redor."</td></tr>
+        <tr><td style="padding:8px 10px;">Dica extra</td><td style="padding:8px 10px;">"Não precisa lavar com sabão — só enxague rápido com água."</td></tr>
+      </table>
+    </div>
+
+    <div class="card" style="border-left:4px solid var(--roxo);">
+      <div class="card-titulo" style="color:var(--roxo);">🎬 Roteiro 7 — Curiosidade com dado verificado</div>
+      <div class="exemplo-box" style="margin-top:10px;">
+        <strong>Estrutura em texto na tela (sem precisar falar):</strong><br><br>
+        Cena 1 — "Você sabia?" (close na câmera ou material)<br>
+        Cena 2 — Use um dado que você possa confirmar. Ex: "Reciclar alumínio consome muito menos energia do que fabricar do zero — por isso ele tem maior valor no mercado."<br>
+        Cena 3 — "E esse mês nós reciclamos [X] kg de alumínio aqui."<br>
+        Final — "[nome da cooperativa] · [cidade]"
+      </div>
+      <p style="margin-top:10px; font-size:13px; color:var(--cinza-medio);">⚠️ Antes de publicar um número específico (ex: "economiza 95% de energia"), confirme a fonte. Número errado pode prejudicar sua credibilidade.</p>
+    </div>
+
+    <div class="card" style="border-left:4px solid var(--roxo);">
+      <div class="card-titulo" style="color:var(--roxo);">🎬 Roteiro 8 — Convite para separar o lixo</div>
+      <div class="exemplo-box" style="margin-top:10px;">
+        <strong>Fala direta para a câmera (15 segundos):</strong><br><br>
+        "Se você mora em [cidade/bairro], você pode nos ajudar agora mesmo. Só precisa separar o reciclável do orgânico em casa. A gente busca na sua porta. Manda mensagem aqui pra gente combinar!"
+      </div>
+      <p style="margin-top:10px; font-size:13.5px; color:var(--cinza-medio);">Adicione o número de WhatsApp ou endereço na tela. Essa chamada para ação gera mensagens diretas reais.</p>
+    </div>
+
+    <div class="card" style="border-left:4px solid var(--roxo);">
+      <div class="card-titulo" style="color:var(--roxo);">🎬 Roteiro 9 — Comemoração de aniversário ou data especial</div>
+      <div class="exemplo-box" style="margin-top:10px;">
+        <strong>Estrutura:</strong><br><br>
+        Cena 1 — Foto ou vídeo da cooperativa no dia<br>
+        Cena 2 — "Hoje a [nome] completa [X] anos!"<br>
+        Cena 3 — "Somos [número] de cooperados. Reciclamos [X] toneladas por mês."<br>
+        Final — "Obrigada a todos que fazem parte desta história 💚"
+      </div>
+    </div>
+
+    <div class="card" style="border-left:4px solid var(--roxo);">
+      <div class="card-titulo" style="color:var(--roxo);">🎬 Roteiro 10 — "Um dia aqui começa assim…" (bastidor matinal)</div>
+      <div class="exemplo-box" style="margin-top:10px;">
+        <strong>Estrutura (vídeo de 20–30 segundos):</strong><br><br>
+        Cena 1 (7h da manhã) — Portão abrindo / equipe chegando: "Um dia aqui começa assim…"<br>
+        Cena 2 — Primeiro material chegando: "O material não para de chegar."<br>
+        Cena 3 — Equipe em ação: "E a gente não para de trabalhar."<br>
+        Final — "Isso é a [nome da cooperativa]. Todo dia, sem parar. 💚"
+      </div>
+    </div>
+
+  </div>
+
+  <div class="destaque destaque-roxo" style="margin-top:20px;">
+    <strong>📌 Roteiros 11 a 20</strong>
+    Você pode criar seus próprios roteiros usando os mesmos formatos acima. Pegue qualquer ideia da Biblioteca (seção anterior) e monte: Abertura → Cena 2 → Cena 3 → Final com nome da cooperativa. É sempre essa estrutura.
+  </div>
+
+  <div class="card" style="margin-top:12px;">
+    <div class="card-titulo">🔁 Fórmula universal para qualquer roteiro</div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px; align-items:center;">
+      <span style="background:var(--roxo-claro); color:var(--roxo); padding:8px 14px; border-radius:8px; font-weight:700; font-size:14px;">Gancho (gera curiosidade)</span>
+      <span style="font-size:20px; color:var(--cinza-medio);">→</span>
+      <span style="background:var(--azul-claro); color:var(--azul); padding:8px 14px; border-radius:8px; font-weight:700; font-size:14px;">Desenvolvimento (mostra)</span>
+      <span style="font-size:20px; color:var(--cinza-medio);">→</span>
+      <span style="background:var(--verde-claro); color:var(--verde); padding:8px 14px; border-radius:8px; font-weight:700; font-size:14px;">Conclusão + nome da cooperativa</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================== -->
+<!-- SEÇÃO 9 — MANUAL DE FOTOS -->
+<!-- ============================== -->
+<div class="secao s3" id="s9">
+  <div class="secao-header">
+    <div class="secao-icone">📸</div>
+    <div class="secao-titulo-bloco">
+      <h2>Manual de fotos com celular</h2>
+      <p>Foto boa não precisa de câmera cara. Precisa de luz, enquadramento e uma boa ideia.</p>
+    </div>
+  </div>
+
+  <div class="destaque destaque-amarelo">
+    <strong>☀️ A regra de ouro das fotos</strong>
+    Luz natural de janela aberta ou ao ar livre melhora muito a qualidade da foto. Nunca tire foto com flash ligado — deixa a imagem fria e com sombras duras.
+  </div>
+
+  <h3 style="font-size:17px; margin-bottom:16px; color:var(--laranja);">Onde ficar para tirar boas fotos</h3>
+
+  <div class="grid-2">
+    <div class="card" style="border-left:4px solid var(--verde);">
+      <div class="card-titulo" style="color:var(--verde);">✅ Posições que funcionam</div>
+      <ul>
+        <li>De costas para uma janela aberta (luz vem de frente)</li>
+        <li>Do lado de fora do galpão com luz do dia</li>
+        <li>Em área coberta mas aberta (como varanda, corredor)</li>
+        <li>Na sombra em dia de sol — luz difusa e bonita</li>
+        <li>Perto de uma parede clara (reflete a luz naturalmente)</li>
+      </ul>
+    </div>
+    <div class="card" style="border-left:4px solid #C0392B;">
+      <div class="card-titulo" style="color:#C0392B;">🚫 O que evitar</div>
+      <ul>
+        <li>Fundo muito bagunçado (distrai do assunto)</li>
+        <li>Contraluz (sol ou janela atrás do assunto)</li>
+        <li>Flash do celular ligado</li>
+        <li>Foto tremida (segure com as duas mãos)</li>
+        <li>Muito escuro (gera granulado feio)</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="font-size:17px; margin:24px 0 16px; color:var(--laranja);">Regras de enquadramento simples</h3>
+
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-titulo">📐 Regra dos terços</div>
+      <p>Ative a grade no celular (configurações de câmera). Coloque o assunto principal onde as linhas se cruzam — não no centro. A foto fica mais interessante.</p>
+    </div>
+    <div class="card">
+      <div class="card-titulo">🔍 Preencha o quadro</div>
+      <p>Se o assunto é um objeto (lata, garrafa, material), chegue perto. Não deixe espaço vazio ao redor. A foto fica mais forte e clara.</p>
+    </div>
+    <div class="card">
+      <div class="card-titulo">📏 Linhas guia</div>
+      <p>Fileiras de material, esteiras, paredes — use linhas do galpão para guiar o olhar. Fotos com linhas diagonais ficam dinâmicas e visuais.</p>
+    </div>
+  </div>
+
+  <h3 style="font-size:17px; margin:24px 0 16px; color:var(--laranja);">Tipos de foto e como tirar cada uma</h3>
+
+  <div class="card">
+    <div class="card-titulo">📸 Foto de pessoa (catador/a)</div>
+    <ul>
+      <li><strong>Distância:</strong> Do peito para cima (não corte a cabeça ou os cotovelos)</li>
+      <li><strong>Ângulo:</strong> Câmera na altura dos olhos — nunca apontando para cima</li>
+      <li><strong>Expressão:</strong> Peça para olhar para a câmera e sorrir — ou filmá-la trabalhando, sem perceber</li>
+      <li><strong>Fundo:</strong> O galpão ou o material são ótimos fundos — autênticos e contextuais</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-titulo">📸 Foto de material reciclável</div>
+    <ul>
+      <li><strong>Volume:</strong> Mostre muito material junto — quantidade impressiona e passa ideia de impacto</li>
+      <li><strong>Detalhe:</strong> Feche no detalhe de um tipo de material — textura de lata, cor de PET</li>
+      <li><strong>Organização:</strong> Material separado e organizado parece muito mais impactante que bagunçado</li>
+      <li><strong>Mãos:</strong> Mãos segurando o material humanizam a foto</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-titulo">📸 Foto de resultado / meta alcançada</div>
+    <ul>
+      <li>Fardos empilhados com a equipe na frente — clássico e poderoso</li>
+      <li>Balança mostrando o peso com a pessoa sorrindo ao fundo</li>
+      <li>Vista de cima do galpão cheio (peça para alguém mais alto tirar ou apoie o celular alto)</li>
+    </ul>
+  </div>
+
+  <hr class="divisor">
+
+  <h3 style="font-size:17px; margin:0 0 16px; color:var(--laranja);">20 ideias de fotos prontas</h3>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-titulo">📷 Fotos de pessoas (1–10)</div>
+      <ol style="padding-left:18px; font-size:14px;">
+        <li style="margin-bottom:5px;">Catador segurando o material que mais separa</li>
+        <li style="margin-bottom:5px;">Mãos na triagem — close só nas mãos trabalhando</li>
+        <li style="margin-bottom:5px;">Toda a equipe na entrada do galpão</li>
+        <li style="margin-bottom:5px;">Um cooperado sorrindo na frente dos fardos</li>
+        <li style="margin-bottom:5px;">Cooperada no momento da pesagem olhando para a balança</li>
+        <li style="margin-bottom:5px;">Catador com o carrinho de coleta nas ruas</li>
+        <li style="margin-bottom:5px;">Detalhe dos equipamentos de proteção (luvas, colete)</li>
+        <li style="margin-bottom:5px;">Grupo comemorando meta do mês com os fardos ao fundo</li>
+        <li style="margin-bottom:5px;">Criança de cooperado visitando o galpão (se autorizado)</li>
+        <li style="margin-bottom:5px;">Liderança da cooperativa apresentando o espaço</li>
+      </ol>
+    </div>
+    <div class="card">
+      <div class="card-titulo">📷 Fotos de material e impacto (11–20)</div>
+      <ol start="11" style="padding-left:18px; font-size:14px;">
+        <li style="margin-bottom:5px;">Pilha colorida de materiais separados por tipo</li>
+        <li style="margin-bottom:5px;">Fardos de alumínio empilhados — dourado e impactante</li>
+        <li style="margin-bottom:5px;">Close em um fardo de papelão recém-prensado</li>
+        <li style="margin-bottom:5px;">Sacola de lixo ao lado do mesmo volume já separado</li>
+        <li style="margin-bottom:5px;">O caminhão cheio antes de descarregar</li>
+        <li style="margin-bottom:5px;">Balança com peso recorde do mês</li>
+        <li style="margin-bottom:5px;">Material mais inusitado que chegou esta semana</li>
+        <li style="margin-bottom:5px;">Vista do galpão do fundo para a frente, cheio de material</li>
+        <li style="margin-bottom:5px;">Lata de refrigerante no chão vs lata na cooperativa — contraste</li>
+        <li style="margin-bottom:5px;">Tabuleiro com resultado do mês escrito à mão</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="destaque destaque-verde">
+    <strong>✏️ Dica de edição de foto (dentro do próprio celular)</strong>
+    Abra a foto na galeria → toque em "Editar" → aumente um pouco o <strong>brilho</strong> se estiver escura → aumente a <strong>saturação</strong> para cores mais vivas → pronto. Não precisa de app extra.
+  </div>
+</div>
+
+<!-- ============================== -->
+<!-- SEÇÃO 10 — RESPOSTAS PRONTAS -->
+<!-- ============================== -->
+<div class="secao s5" id="s10">
+  <div class="secao-header">
+    <div class="secao-icone">💬</div>
+    <div class="secao-titulo-bloco">
+      <h2>Como responder comentários e mensagens</h2>
+      <p>Respostas prontas para as perguntas mais comuns — copie, adapte e envie. Sem perder tempo.</p>
+    </div>
+  </div>
+
+  <div class="destaque destaque-verde">
+    <strong>💡 Por que responder ajuda</strong>
+    Responder comentários e mensagens cria relacionamento com quem segue a cooperativa. Isso tende a aumentar o engajamento ao longo do tempo. Não precisa responder tudo na hora — faça quando puder durante a semana.
+  </div>
+
+  <h3 style="font-size:17px; margin-bottom:16px; color:var(--verde);">Respostas prontas para comentários</h3>
+
+  <div class="card">
+    <div class="card-titulo">❤️ Quando alguém elogia ou curte</div>
+    <div class="exemplo-box">Obrigada! É um trabalho feito com muito amor e dedicação 💚 Se quiser nos apoiar, compartilha o post!</div>
+    <div class="exemplo-box">Que bom que gostou! A gente faz isso todo dia aqui na [nome] 😊 Segue a gente pra acompanhar mais!</div>
+  </div>
+
+  <div class="card">
+    <div class="card-titulo">♻️ "Como posso separar o lixo em casa?"</div>
+    <div class="exemplo-box">Oi! Separe em dois sacos: um para o <strong>reciclável</strong> (plástico, metal, papel e vidro limpos e secos) e outro para o <strong>orgânico</strong> (restos de comida). Pode entrar em contato com a gente pra saber o dia de coleta no seu bairro 😊</div>
+  </div>
+
+  <div class="card">
+    <div class="card-titulo">📦 "Como posso doar material para a cooperativa?"</div>
+    <div class="exemplo-box">Oi [nome]! Ficamos felizes com a sua vontade de ajudar! 💚 Aceitamos: papel, papelão, plástico, metal e vidro — tudo limpo e seco. Você pode trazer até nossa sede em [endereço] de [horário], ou entrar em contato pelo [WhatsApp/telefone] para combinar a coleta. Obrigada!</div>
+  </div>
+
+  <div class="card">
+    <div class="card-titulo">📍 "Onde fica a cooperativa?"</div>
+    <div class="exemplo-box">Estamos em [endereço completo], [bairro], [cidade]. Funcionamos de [horário]. Pode nos ligar em [telefone] ou mandar mensagem aqui! Se quiser visitar, é só combinar antes 😊</div>
+  </div>
+
+  <div class="card">
+    <div class="card-titulo">🏭 "Como posso visitar a cooperativa?"</div>
+    <div class="exemplo-box">Adoramos receber visitas! 🙌 Atendemos grupos escolares, empresas e qualquer pessoa interessada em conhecer o nosso trabalho. Manda mensagem pra gente em [WhatsApp/email] para agendar. É de graça!</div>
+  </div>
+
+  <div class="card">
+    <div class="card-titulo">🤝 "Como fazer parceria com vocês?"</div>
+    <div class="exemplo-box">Oi! Que ótimo! 💚 Temos parcerias com empresas, condomínios, escolas e comércios para coleta regular de recicláveis. Manda mensagem no [WhatsApp] ou email [email] com o nome da sua empresa e o tipo de parceria que você tem em mente. A gente responde rápido!</div>
+  </div>
+
+  <div class="card">
+    <div class="card-titulo">💰 "Vocês pagam pelo material?"</div>
+    <div class="exemplo-box">Oi! Depende do material e do volume. Trabalhamos com compra de recicláveis — alumínio, papelão e outros materiais limpos e organizados. Me manda mensagem no [WhatsApp] para a gente verificar o que você tem e passar o preço atual 😊</div>
+  </div>
+
+  <div class="card">
+    <div class="card-titulo">🎓 "Têm projeto para escolas?"</div>
+    <div class="exemplo-box">Sim! 🙌 A gente realiza visitas educativas para turmas escolares e palestras sobre reciclagem e sustentabilidade. É uma experiência incrível para os alunos verem de perto como funciona. Entre em contato pelo [WhatsApp/email] para combinar!</div>
+  </div>
+
+  <div class="card">
+    <div class="card-titulo">😠 Quando alguém criticar ou fizer comentário negativo</div>
+    <div class="exemplo-box">Obrigada pelo seu feedback. Levamos todo comentário a sério. Se quiser conversar melhor sobre isso, pode nos mandar uma mensagem direta 🙏</div>
+    <p style="font-size:13px; color:var(--cinza-medio); margin-top:8px;">⚠️ Nunca responda com rispidez. Se o comentário for ofensivo, você pode simplesmente deletar. Se for construtivo, agradeça e responda com calma.</p>
+  </div>
+
+  <hr class="divisor">
+
+  <h3 style="font-size:17px; margin:0 0 16px; color:var(--verde);">Dicas rápidas para respostas</h3>
+
+  <ul class="checklist">
+    <li>Sempre comece pelo nome da pessoa quando souber: "Oi [nome]!"</li>
+    <li>Use emoji verde 💚 com moderação — transmite identidade sem exagero</li>
+    <li>Termine mensagens com uma chamada para ação: "manda mensagem!", "compartilha!", "segue a gente!"</li>
+    <li>Responda comentários e mensagens o quanto antes — quando der, dentro do dia ou no dia seguinte</li>
+    <li>Responda comentários mesmo que seja só um emoji de coração ❤️ — o algoritmo conta</li>
+    <li>Salve as respostas prontas no bloco de notas do celular para copiar e colar rapidinho</li>
+  </ul>
+</div>
+
+<!-- ============================== -->
+<!-- SEÇÃO 11 — PAINEL DE RESULTADOS -->
+<!-- ============================== -->
+<div class="secao s6" id="s11">
+  <div class="secao-header">
+    <div class="secao-icone">📊</div>
+    <div class="secao-titulo-bloco">
+      <h2>Painel de resultados mensais</h2>
+      <p>Preencha uma vez por mês — 10 minutos — e veja se está crescendo.</p>
+    </div>
+  </div>
+
+  <div class="destaque destaque-amarelo">
+    <strong>🎯 Por que acompanhar?</strong>
+    Sem medir, você não sabe o que está funcionando. Com este painel simples, você vê o crescimento mês a mês e decide onde melhorar.
+  </div>
+
+  <h3 style="font-size:17px; margin-bottom:16px; color:#B7770D;">Onde encontrar os números</h3>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-titulo">📱 No Instagram</div>
+      <ol style="padding-left:18px; font-size:14px;">
+        <li style="margin-bottom:6px;">Toque nos 3 traços (menu) → "Estatísticas"</li>
+        <li style="margin-bottom:6px;">Veja: seguidores, alcance, impressões</li>
+        <li style="margin-bottom:6px;">Em cada post: toque → "Ver estatísticas"</li>
+        <li>Alcance = quantas pessoas diferentes viram</li>
+      </ol>
+    </div>
+    <div class="card">
+      <div class="card-titulo">🎵 No TikTok</div>
+      <ol style="padding-left:18px; font-size:14px;">
+        <li style="margin-bottom:6px;">Perfil → "Criador" ou "Business" → "Análise"</li>
+        <li style="margin-bottom:6px;">Veja: seguidores, visualizações, curtidas</li>
+        <li style="margin-bottom:6px;">Em cada vídeo: toque → ícone de gráfico</li>
+        <li>Compartilhamentos = conteúdo que as pessoas acharam valioso</li>
+      </ol>
+    </div>
+  </div>
+
+  <h3 style="font-size:17px; margin:24px 0 16px; color:#B7770D;">Tabela de acompanhamento mensal</h3>
+
+  <p style="font-size:14px; color:var(--cinza-medio); margin-bottom:12px;">Imprima esta tabela e preencha todo último dia do mês. Guarde todas as cópias para comparar.</p>
+
+  <div style="overflow-x:auto;">
+  <table style="width:100%; border-collapse:collapse; font-size:14px;">
+    <thead>
+      <tr style="background:var(--cinza-escuro); color:white;">
+        <th style="padding:12px 14px; text-align:left; min-width:180px;">Indicador</th>
+        <th style="padding:12px 14px; text-align:center; min-width:90px;">Mês 1</th>
+        <th style="padding:12px 14px; text-align:center; min-width:90px;">Mês 2</th>
+        <th style="padding:12px 14px; text-align:center; min-width:90px;">Mês 3</th>
+        <th style="padding:12px 14px; text-align:center; min-width:90px;">Mês 4</th>
+        <th style="padding:12px 14px; text-align:center; min-width:90px;">Mês 5</th>
+        <th style="padding:12px 14px; text-align:center; min-width:90px;">Mês 6</th>
+        <th style="padding:12px 14px; text-align:left; min-width:180px;">O que significa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="background:var(--azul-claro);">
+        <td style="padding:11px 14px; font-weight:600; border-bottom:1px solid var(--borda);">📊 Seguidores totais (IG)</td>
+        <td style="padding:11px 14px; text-align:center; border-bottom:1px solid var(--borda); color:var(--cinza-medio);">______</td>
+        <td style="padding:11px 14px; text-align:center; border-bottom:1px solid var(--borda); color:var(--cinza-medio);">______</td>
+        <td style="padding:11px 14px; text-align:center; border-bottom:1px solid var(--borda); color:var(--cinza-medio);">______</td>
+        <td style="padding:11px 14px; text-align:center; border-bottom:1px solid var(--borda); color:var(--cinza-medio);">______</td>
+        <td style="padding:11px 14px; text-align:center; border-bottom:1px solid var(--borda); color:var(--cinza-medio);">______</td>
+        <td style="padding:11px 14px; text-align:center; border-bottom:1px solid var(--borda); color:var(--cinza-medio);">______</td>
+        <td style="padding:11px 14px; font-size:13px; color:var(--cinza-medio); border-bottom:1px solid var(--borda);">Tamanho da sua audiência</td>
+      </tr>
+      <tr>
+        <td style="padding:11px 14px; font-weight:600; border-bottom:1px solid var(--borda);">👁️ Alcance do mês (IG)</td>
+        <td style="padding:11px 14px; text-align:center; border-bottom:1px solid var(--borda); color:var(--cinza-medio);">______</td>
+        <td style="padding:11px 14px; text-align:center; border-bottom:1px solid var(--borda); color:var(--cinza-medio);">______</td>
+        <td style="padding:11px 14px; text-align:center; border-bottom:1px solid var(--borda); color:var(--cinza-medio);">______</td>
+        <td style="padding:11px 14px; text-align:center; border-bottom:1px solid var(--borda); color:var(--cinza-medio);">______</td>
+        <td style="padding:11px 14px; text-align:center; border-bottom:1px solid var(--borda); color:var(--cinza-medio);">______</td>
+        <td style="padding:11px 14px; text-align:center; border-bottom:1px solid var(--borda); color:var(--cinza-medio);">______</td>
+        <td style="padding:11px 14px; font-size:13px; color:var(--cinza-medio); border-bottom:1px solid var(--borda);">Quantas pessoas diferentes viram alguma coisa sua (número aproximado)</td>
+      </tr>
+      <tr style="background:var(--verde-claro);">
+        <td style="padding:11px 14px; font-weight:600; border-bottom:1px solid var(--borda);">🔁 Compartilhamentos</td>
+        <td style="padding:11px 14px; text-align:center; border-bottom:1px solid var(--borda); color:var(--cinza-medio);">______</td>
+        <td style="padding:11px 14px; text-align:center; border-bottom:1px solid var(--borda); color:var(--cinza-medio);">______</td>
+        <td style="padding:11px 14px; text-align:center; border-bottom:1px solid var(--borda); color:var(--cinza-medio);">______</td>
+        <td style="padding:11px 14px; text-align:center; border-bottom:1px solid var(--borda); color:var(--cinza-medio);">______</td>
+        <td style="padding:11px 14px; text-align:center; border-bottom:1px solid var(--borda); color:var(--cinza-medio);">______</td>
+        <td style="padding:11px 14px; text-align:center; border-bottom:1px solid var(--borda); color:var(--cinza-medio);">______</td>
+        <td style="padding:11px 14px; font-size:13px; color:var(--cinza-medio); border-bottom:1px solid var(--borda);">Conteúdo que as pessoas acharam valioso</td>
+      </tr>
+      <tr>
+        <td style="padding:11px 14px; font-weight:600; border-bottom:1px solid var(--borda);">💬 Mensagens recebidas</td>
+        <td style="padding:11px 14px; text-align:center; border-bottom:1px solid var(--borda); color:var(--cinza-medio);">______</td>
+        <td style="padding:11px 14px; text-align:center; border-bottom:1px solid var(--borda); color:var(--cinza-medio);">______</td>
+        <td style="padding:11px 14px; text-align:center; border-bottom:1px solid var(--borda); color:var(--cinza-medio);">______</td>
+        <td style="padding:11px 14px; text-align:center; border-bottom:1px solid var(--borda); color:var(--cinza-medio);">______</td>
+        <td style="padding:11px 14px; text-align:center; border-bottom:1px solid var(--borda); color:var(--cinza-medio);">______</td>
+        <td style="padding:11px 14px; text-align:center; border-bottom:1px solid var(--borda); color:var(--cinza-medio);">______</td>
+        <td style="padding:11px 14px; font-size:13px; color:var(--cinza-medio); border-bottom:1px solid var(--borda);">Interesse real em contato ou parceria</td>
+      </tr>
+      <tr style="background:var(--amarelo-claro);">
+        <td style="padding:11px 14px; font-weight:600; border-bottom:1px solid var(--borda);">🤝 Novas parcerias / contatos</td>
+        <td style="padding:11px 14px; text-align:center; border-bottom:1px solid var(--borda); color:var(--cinza-medio);">______</td>
+        <td style="padding:11px 14px; text-align:center; border-bottom:1px solid var(--borda); color:var(--cinza-medio);">______</td>
+        <td style="padding:11px 14px; text-align:center; border-bottom:1px solid var(--borda); color:var(--cinza-medio);">______</td>
+        <td style="padding:11px 14px; text-align:center; border-bottom:1px solid var(--borda); color:var(--cinza-medio);">______</td>
+        <td style="padding:11px 14px; text-align:center; border-bottom:1px solid var(--borda); color:var(--cinza-medio);">______</td>
+        <td style="padding:11px 14px; text-align:center; border-bottom:1px solid var(--borda); color:var(--cinza-medio);">______</td>
+        <td style="padding:11px 14px; font-size:13px; color:var(--cinza-medio); border-bottom:1px solid var(--borda);">Impacto real no negócio</td>
+      </tr>
+      <tr>
+        <td style="padding:11px 14px; font-weight:600; border-bottom:1px solid var(--borda);">📝 Posts publicados no mês</td>
+        <td style="padding:11px 14px; text-align:center; border-bottom:1px solid var(--borda); color:var(--cinza-medio);">______</td>
+        <td style="padding:11px 14px; text-align:center; border-bottom:1px solid var(--borda); color:var(--cinza-medio);">______</td>
+        <td style="padding:11px 14px; text-align:center; border-bottom:1px solid var(--borda); color:var(--cinza-medio);">______</td>
+        <td style="padding:11px 14px; text-align:center; border-bottom:1px solid var(--borda); color:var(--cinza-medio);">______</td>
+        <td style="padding:11px 14px; text-align:center; border-bottom:1px solid var(--borda); color:var(--cinza-medio);">______</td>
+        <td style="padding:11px 14px; text-align:center; border-bottom:1px solid var(--borda); color:var(--cinza-medio);">______</td>
+        <td style="padding:11px 14px; font-size:13px; color:var(--cinza-medio); border-bottom:1px solid var(--borda);">Você está conseguindo manter a rotina?</td>
+      </tr>
+      <tr style="background:var(--roxo-claro);">
+        <td style="padding:11px 14px; font-weight:600; border-bottom:1px solid var(--borda);">⭐ Post que foi melhor no mês</td>
+        <td style="padding:11px 14px; text-align:center; border-bottom:1px solid var(--borda); color:var(--cinza-medio);">______</td>
+        <td style="padding:11px 14px; text-align:center; border-bottom:1px solid var(--borda); color:var(--cinza-medio);">______</td>
+        <td style="padding:11px 14px; text-align:center; border-bottom:1px solid var(--borda); color:var(--cinza-medio);">______</td>
+        <td style="padding:11px 14px; text-align:center; border-bottom:1px solid var(--borda); color:var(--cinza-medio);">______</td>
+        <td style="padding:11px 14px; text-align:center; border-bottom:1px solid var(--borda); color:var(--cinza-medio);">______</td>
+        <td style="padding:11px 14px; text-align:center; border-bottom:1px solid var(--borda); color:var(--cinza-medio);">______</td>
+        <td style="padding:11px 14px; font-size:13px; color:var(--cinza-medio); border-bottom:1px solid var(--borda);">O que o público mais gostou</td>
+      </tr>
+      <tr>
+        <td style="padding:11px 14px; font-weight:600;">🌡️ Nota geral do mês (1–5)</td>
+        <td style="padding:11px 14px; text-align:center; color:var(--cinza-medio);">______</td>
+        <td style="padding:11px 14px; text-align:center; color:var(--cinza-medio);">______</td>
+        <td style="padding:11px 14px; text-align:center; color:var(--cinza-medio);">______</td>
+        <td style="padding:11px 14px; text-align:center; color:var(--cinza-medio);">______</td>
+        <td style="padding:11px 14px; text-align:center; color:var(--cinza-medio);">______</td>
+        <td style="padding:11px 14px; text-align:center; color:var(--cinza-medio);">______</td>
+        <td style="padding:11px 14px; font-size:13px; color:var(--cinza-medio);">Sua percepção geral do mês</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <hr class="divisor">
+
+  <h3 style="font-size:17px; margin:0 0 16px; color:#B7770D;">Como interpretar os resultados</h3>
+
+  <div class="grid-3">
+    <div class="card" style="border-top:4px solid var(--verde);">
+      <div class="card-titulo" style="color:var(--verde);">✅ Sinal de crescimento</div>
+      <ul style="font-size:13.5px;">
+        <li>Seguidores aumentando todo mês</li>
+        <li>Alcance crescendo mês a mês (mesmo que devagar)</li>
+        <li>Mensagens recebidas aumentando</li>
+        <li>Pelo menos 1 parceria nova por trimestre</li>
+      </ul>
+    </div>
+    <div class="card" style="border-top:4px solid var(--amarelo);">
+      <div class="card-titulo" style="color:#B7770D;">⚠️ Precisa de atenção</div>
+      <ul style="font-size:13.5px;">
+        <li>Seguidores estagnados por 2 meses seguidos</li>
+        <li>Posts publicados caindo mês a mês</li>
+        <li>Alcance baixo mesmo com muitos seguidores</li>
+        <li>Nenhum compartilhamento no mês</li>
+      </ul>
+    </div>
+    <div class="card" style="border-top:4px solid #C0392B;">
+      <div class="card-titulo" style="color:#C0392B;">🚨 Hora de mudar</div>
+      <ul style="font-size:13.5px;">
+        <li>Menos de 4 posts no mês</li>
+        <li>Nenhuma mensagem recebida em 30 dias</li>
+        <li>Seguidores diminuindo</li>
+        <li>Ninguém da equipe sabe o que postar</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="destaque destaque-verde" style="margin-top:20px;">
+    <strong>📅 Ritual mensal recomendado</strong>
+    Todo último dia do mês, a pessoa responsável pela comunicação preenche essa tabela em 10 minutos. Depois responde: "O que funcionou? O que não funcionou? O que vou tentar diferente no próximo mês?" Anote a resposta. Em 6 meses você terá um histórico valioso.
+  </div>
+</div>
+
+<!-- FRASE FINAL -->
+<div class="frase-destaque" style="background:var(--cinza-escuro);">
+  Vocês já fazem o trabalho mais importante:<br>
+  <span>transformar o que o mundo descarta em valor.</span><br>
+  <span style="font-size:16px; color:rgba(255,255,255,0.6); font-weight:400;">Agora é hora de contar essa história.</span>
+</div>
+
+<!-- RODAPÉ -->
+<div class="rodape">
+  <p><strong>Guia Prático de Redes Sociais para Cooperativas de Reciclagem · Versão 2.1 — Revisado</strong></p>
+  <p>Baseado no estudo de Inteligência Estratégica em Marketing Digital Socioambiental · 2026</p>
+  <p style="margin-top:8px;">Este guia é de uso livre — compartilhe com outras cooperativas ♻️</p>
+</div>
+
+</body>
+</html>
